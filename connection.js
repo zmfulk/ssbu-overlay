@@ -168,8 +168,15 @@ function applyDataToDOM(data) {
     const leftStocksEl = document.getElementById('left-stocks-taken');
     if (leftStocksEl) leftStocksEl.textContent = data.left.stocksTaken || 0;
 
+    // --- Update Left Wins (Dynamic BO3 / BO5) ---
+    const seriesString = (data.seriesText || "").toUpperCase();
+    const isBo5 = seriesString.includes("5"); 
+    
+    document.getElementById('left-win-3').style.display = isBo5 ? 'block' : 'none';
+    
     document.getElementById('left-win-1').className = data.left.setWins >= 1 ? 'diamond filled' : 'diamond';
     document.getElementById('left-win-2').className = data.left.setWins >= 2 ? 'diamond filled' : 'diamond';
+    document.getElementById('left-win-3').className = data.left.setWins >= 3 ? 'diamond filled' : 'diamond';
 
 
     // --- Update Right Player ---
@@ -206,8 +213,12 @@ function applyDataToDOM(data) {
     const rightStocksEl = document.getElementById('right-stocks-taken');
     if (rightStocksEl) rightStocksEl.textContent = data.right.stocksTaken || 0;
 
+    // --- Update Right Wins (Dynamic BO3 / BO5) ---
+    document.getElementById('right-win-3').style.display = isBo5 ? 'block' : 'none';
+    
     document.getElementById('right-win-1').className = data.right.setWins >= 1 ? 'diamond filled' : 'diamond';
     document.getElementById('right-win-2').className = data.right.setWins >= 2 ? 'diamond filled' : 'diamond';
+    document.getElementById('right-win-3').className = data.right.setWins >= 3 ? 'diamond filled' : 'diamond';
 
     // --- Stocks Taken Visibility Toggle ---
     const showStocks = data.showStocksTaken !== false;

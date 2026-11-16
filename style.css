@@ -217,11 +217,11 @@ body {
     transition: opacity 0.3s ease;
 }
 
-/* Set Wins (Diamonds) */
 .set-wins {
     display: flex;
-    gap: 8px;
-    margin: 0 15px;
+    flex-direction: column; /* Forces them to stack vertically */
+    justify-content: center;
+    gap: 6px; /* Spacing between diamonds */
 }
 
 .diamond {
@@ -318,4 +318,21 @@ img[alt="GLEC"] {
 /* Right alignment */
 .right-stocks {
     right: 80px; /* Bypasses the diamond wins on the right */
+}
+
+/* Stack diamonds vertically for BO5 to save horizontal space */
+.set-wins.vertical-stack {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px; 
+}
+
+/* Pushes the left diamonds further to the left */
+#left-wins {
+    margin-right: 12px; 
+}
+
+/* Pushes the right diamonds further to the right */
+#right-wins {
+    margin-left: 12px; 
 }

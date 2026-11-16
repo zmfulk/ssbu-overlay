@@ -499,8 +499,8 @@ ttk.Entry(left_frame, textvariable=left_name_var).pack(fill=tk.X, pady=(0, 10))
 ttk.Label(left_frame, text="Stocks (Score):").pack(anchor=tk.W)
 ttk.Spinbox(left_frame, from_=0, to=99, textvariable=left_score_var).pack(fill=tk.X, pady=(0, 10))
 
-ttk.Label(left_frame, text="Set Wins (0-2):").pack(anchor=tk.W)
-ttk.Spinbox(left_frame, from_=0, to=2, textvariable=left_set_var).pack(fill=tk.X, pady=(0, 10))
+ttk.Label(left_frame, text="Set Wins (0-3):").pack(anchor=tk.W)
+ttk.Spinbox(left_frame, from_=0, to=3, textvariable=left_set_var).pack(fill=tk.X, pady=(0, 10))
 
 ttk.Label(left_frame, text="Set Stocks Taken:").pack(anchor=tk.W)
 ttk.Spinbox(left_frame, from_=0, to=99, textvariable=left_stocks_taken_var).pack(fill=tk.X, pady=(0, 10))
@@ -570,8 +570,8 @@ ttk.Entry(right_frame, textvariable=right_name_var).pack(fill=tk.X, pady=(0, 10)
 ttk.Label(right_frame, text="Stocks (Score):").pack(anchor=tk.W)
 ttk.Spinbox(right_frame, from_=0, to=99, textvariable=right_score_var).pack(fill=tk.X, pady=(0, 10))
 
-ttk.Label(right_frame, text="Set Wins (0-2):").pack(anchor=tk.W)
-ttk.Spinbox(right_frame, from_=0, to=2, textvariable=right_set_var).pack(fill=tk.X, pady=(0, 10))
+ttk.Label(right_frame, text="Set Wins (0-3):").pack(anchor=tk.W)
+ttk.Spinbox(right_frame, from_=0, to=3, textvariable=right_set_var).pack(fill=tk.X, pady=(0, 10))
 
 ttk.Label(right_frame, text="Set Stocks Taken:").pack(anchor=tk.W)
 ttk.Spinbox(right_frame, from_=0, to=99, textvariable=right_stocks_taken_var).pack(fill=tk.X, pady=(0, 10))
