@@ -12,3 +12,6 @@ __pycache__/
 
 # Ignore locally downloaded splash arts
 assets/
+
+# Ignore exe files
+*.exe
