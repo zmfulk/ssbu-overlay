@@ -1,29 +1,40 @@
-# Super Smash Bros. Ultimate Broadcast Overlay
+# Smash Bros Ultimate Broadcast Overlay
 
-A dynamic, web-based esports broadcast overlay and Python GUI controller designed for Super Smash Bros. Ultimate tournaments. Built for seamless integration with OBS Studio.
+A lightweight, customizable Super Smash Bros. Ultimate scoreboard overlay for OBS Studio, controlled by a standalone Windows GUI (`gui.exe`) that syncs live via `data.json`.
 
 ## Features
-* **Live Web Overlay**: Clean HTML/CSS/JS frontend that instantly reacts to data changes without full page reloads.
-* **Python Control Panel**: A Tkinter-based GUI for producers to update scores, player names, team colors, and series text on the fly.
-* **Character Splash Integration**: Automatically pulls official high-resolution character renders directly from the smashbros.com asset database via dropdown selection.
-* **Smart Framing**: Customizable Y-offset and Zoom sliders for every character to fix awkward image cropping (e.g., Sephiroth's sword or Ridley's wings), complete with automatic preset mapping.
-* **Dynamic Logos**: Instant swapping between NACE and GLEC league branding.
+- **Live Scoreboard Control:** Update team names, player tags, stocks, set wins, and team colors in real time.
+- **Automated Stocks Taken Tracker:** Automatically increments when a player's stock drops by 1 and resets when a player's name changes (ideal for crew battles), with a toggle to hide/show on stream.
+- **Dynamic Series & Set Diamonds:** Supports Best of 1, 3, 5 (or custom numbers) with vertical set-win diamonds and a visibility toggle for the series label.
+- **Character Splash Presets:** Searchable SSBU roster dropdown with pre-configured Y-offset and zoom framing for every fighter.
+- **League & Team Logos:** Built-in support for NACE/GLEC logos, custom team logos, and quick side-swapping.
 
-## Setup Instructions
+---
 
-### 1. OBS Studio Integration
-1. Open OBS Studio and add a new **Browser Source**.
-2. Check the box for **Local file** and browse to the `index.html` file in this folder.
-3. Set the dimensions to your canvas size (typically `1920` Width and `1080` Height).
-4. Check **Refresh browser when scene becomes active**.
+## Setup & Installation
 
-### 2. Running the Controller
-**Option A: Executable (Recommended for Production)**
-Download the latest `gui.exe` from the GitHub Releases page and place it in the same directory as the web files. Double-click to launch.
+### 1. Download the Overlay Files
+1. Click the green **Code** button at the top of this repository and select **Download ZIP**.
+2. Extract the ZIP folder to a permanent location on your PC.
 
-**Option B: Python Source**
-Ensure Python 3 is installed on your system.
-1. Clone this repository.
-2. Run `python gui.py` in your terminal.
+### 2. Download `gui.exe` from Releases
+1. Go to the **Releases** section on the right sidebar of this GitHub page.
+2. Under the latest release's **Assets**, download **`gui.exe`**.
+3. Move `gui.exe` into the extracted overlay folder (in the same folder as `index.html`).
 
-*Note: The controller automatically generates and updates a local `data.json` file. The web overlay polls this file every 500ms to smoothly animate any changes to the broadcast.*
+### 3. Add the Overlay to OBS Studio
+1. In OBS Studio, add a new **Browser** source.
+2. Check **Local file** and browse to `index.html` inside your extracted folder.
+3. Set the **Width** to `1920` and **Height** to `1080` (or match your canvas resolution) and click **OK**.
+
+### 4. Run the Controller
+Double-click **`gui.exe`** to launch the controller. Any changes you make will automatically save to `data.json` and update OBS in real time.
+
+> **Note:** Because `gui.exe` is an unsigned executable, Windows SmartScreen may show a warning on the first launch. Click **More info** → **Run anyway**.
+
+---
+
+## Running from Source (Optional)
+If you prefer to run the Python script directly instead of using `gui.exe`:
+```powershell
+py gui.py
