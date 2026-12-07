@@ -3,6 +3,12 @@ from tkinter import ttk, colorchooser, filedialog
 import json
 import os
 import shutil
+import sys
+
+def resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller."""
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
 
 DATA_FILE = 'data.json'
 
@@ -133,9 +139,11 @@ def load_saved_data():
 
 def update_overlay(silent=False):
     try:
+        series_num = series_var.get().strip()
         data = {
             "league": league_var.get(),
-            "seriesText": series_var.get(),
+            "seriesText": f"BEST OF {series_num}" if series_num else "",
+            "showSeries": show_series_var.get(),
             "showStocksTaken": show_stocks_taken_var.get(),
             "left": {
                 "team": left_team_var.get(),
@@ -399,13 +407,19 @@ l_zm = saved_data["left"].get("bgZoom", 100) if saved_data and "bgZoom" in saved
 r_off = saved_data["right"].get("bgOffsetY", 20) if saved_data and "bgOffsetY" in saved_data["right"] else 20
 r_zm = saved_data["right"].get("bgZoom", 100) if saved_data and "bgZoom" in saved_data["right"] else 100
 league_val = saved_data.get("league", "NACE") if saved_data else "NACE"
-series_val = saved_data.get("seriesText", "BEST OF 3") if saved_data else "BEST OF 3"
+raw_series = saved_data.get("seriesText", "BEST OF 3") if saved_data else "BEST OF 3"
+series_val = raw_series.upper().replace("BEST OF", "").strip() or "3"
 
 # --- GUI Setup ---
 root = tk.Tk()
 root.title("Smash Bros Ultimate Overlay Controller")
+try:
+    root.iconbitmap(resource_path("window.ico"))
+except Exception:
+    pass
 root.geometry("700x750") 
 root.configure(padx=20, pady=20)
+
 
 # --- Variables ---
 left_stocks_taken_var = tk.IntVar(value=saved_data["left"].get("stocksTaken", 0) if saved_data and "stocksTaken" in saved_data["left"] else 0)
@@ -422,6 +436,9 @@ league_var.trace_add("write", auto_update_score)
 
 series_var = tk.StringVar(value=series_val)
 series_var.trace_add("write", auto_update_score)
+
+show_series_var = tk.BooleanVar(value=saved_data.get("showSeries", True) if saved_data else True)
+show_series_var.trace_add("write", auto_update_score)
 
 left_team_var = tk.StringVar(value=saved_data["left"]["team"] if saved_data else "MANU")
 left_name_var = tk.StringVar(value=saved_data["left"]["name"] if saved_data else "DR. STANK")
@@ -542,8 +559,10 @@ ttk.Label(middle_frame, text="League:").pack(pady=(0, 5))
 league_cb = ttk.Combobox(middle_frame, textvariable=league_var, values=["NACE", "GLEC", "Scrim"], width=13)
 league_cb.pack(pady=(0, 10))
 
-ttk.Label(middle_frame, text="Series Label:").pack(pady=(0, 5))
-ttk.Entry(middle_frame, textvariable=series_var, width=15).pack(pady=(0, 20))
+ttk.Label(middle_frame, text="Best of:").pack(pady=(0, 2))
+series_cb = ttk.Combobox(middle_frame, textvariable=series_var, values=["1", "3", "5"], width=13)
+series_cb.pack(pady=(0, 5))
+ttk.Checkbutton(middle_frame, text="Show Series", variable=show_series_var).pack(pady=(0, 15))
 
 swap_btn = ttk.Button(middle_frame, text="⇄\nSwap\nSides", command=swap_sides)
 swap_btn.pack(expand=True)
@@ -597,7 +616,7 @@ right_bg_frame.pack(fill=tk.X, pady=(0, 10))
 ttk.Entry(right_bg_frame, textvariable=right_bg_var).pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))
 ttk.Button(right_bg_frame, text="Browse...", command=lambda: browse_file(right_bg_var, "p2_bg")).pack(side=tk.LEFT)
 
-ttk.Label(right_frame, text="Logo Setup:").pack(anchor=tk.W)
+ttk.Label(right_frame, text="Team Logo:").pack(anchor=tk.W)
 right_logo_frame = ttk.Frame(right_frame)
 right_logo_frame.pack(fill=tk.X)
 ttk.Entry(right_logo_frame, textvariable=right_logo_var).pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))

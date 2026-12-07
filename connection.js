@@ -27,7 +27,7 @@ async function updateOverlay() {
             }
 
             // --- Series Check ---
-            if (data.seriesText !== previousData.seriesText) {
+            if (data.seriesText !== previousData.seriesText || data.showSeries !== previousData.showSeries) {
                 elementsToFade.push(document.getElementById('series-label'));
             }
 
@@ -107,14 +107,14 @@ async function updateOverlay() {
 }
 
 function applyDataToDOM(data) {
+
     // --- Update Series Text ---
     const seriesEl = document.getElementById('series-label');
     if (seriesEl) {
-        // Use the text provided or default to empty
         const seriesVal = data.seriesText !== undefined ? data.seriesText : "BEST OF 3";
+        const showSeries = data.showSeries !== false;
         seriesEl.textContent = seriesVal;
-        // Hide the black box completely if the text is deleted
-        seriesEl.style.display = seriesVal ? 'block' : 'none'; 
+        seriesEl.style.display = (showSeries && seriesVal) ? 'block' : 'none'; 
     }
 
     // --- Update League ---
@@ -168,12 +168,20 @@ function applyDataToDOM(data) {
     const leftStocksEl = document.getElementById('left-stocks-taken');
     if (leftStocksEl) leftStocksEl.textContent = data.left.stocksTaken || 0;
 
-    // --- Update Left Wins (Dynamic BO3 / BO5) ---
-    const seriesString = (data.seriesText || "").toUpperCase();
-    const isBo5 = seriesString.includes("5"); 
-    
-    document.getElementById('left-win-3').style.display = isBo5 ? 'block' : 'none';
-    
+    // --- Calculate Diamond Count from Series Number ---
+    const seriesMatch = (data.seriesText || "").match(/\d+/);
+    const bestOfNum = seriesMatch ? parseInt(seriesMatch[0], 10) : 3;
+    let diamondCount = 2; // Default to BO3
+    if (bestOfNum === 1) diamondCount = 1;
+    else if (bestOfNum === 3) diamondCount = 2;
+    else if (bestOfNum === 5) diamondCount = 3;
+    else diamondCount = Math.min(3, Math.max(1, Math.ceil(bestOfNum / 2)));
+
+    // --- Update Left Wins ---
+    document.getElementById('left-win-1').style.display = diamondCount >= 1 ? 'block' : 'none';
+    document.getElementById('left-win-2').style.display = diamondCount >= 2 ? 'block' : 'none';
+    document.getElementById('left-win-3').style.display = diamondCount >= 3 ? 'block' : 'none';
+
     document.getElementById('left-win-1').className = data.left.setWins >= 1 ? 'diamond filled' : 'diamond';
     document.getElementById('left-win-2').className = data.left.setWins >= 2 ? 'diamond filled' : 'diamond';
     document.getElementById('left-win-3').className = data.left.setWins >= 3 ? 'diamond filled' : 'diamond';
@@ -213,9 +221,11 @@ function applyDataToDOM(data) {
     const rightStocksEl = document.getElementById('right-stocks-taken');
     if (rightStocksEl) rightStocksEl.textContent = data.right.stocksTaken || 0;
 
-    // --- Update Right Wins (Dynamic BO3 / BO5) ---
-    document.getElementById('right-win-3').style.display = isBo5 ? 'block' : 'none';
-    
+    // --- Update Right Wins ---
+    document.getElementById('right-win-1').style.display = diamondCount >= 1 ? 'block' : 'none';
+    document.getElementById('right-win-2').style.display = diamondCount >= 2 ? 'block' : 'none';
+    document.getElementById('right-win-3').style.display = diamondCount >= 3 ? 'block' : 'none';
+
     document.getElementById('right-win-1').className = data.right.setWins >= 1 ? 'diamond filled' : 'diamond';
     document.getElementById('right-win-2').className = data.right.setWins >= 2 ? 'diamond filled' : 'diamond';
     document.getElementById('right-win-3').className = data.right.setWins >= 3 ? 'diamond filled' : 'diamond';

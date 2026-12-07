@@ -15,7 +15,7 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-top: 50px; /* Adjust based on where you want it on stream */
+    margin-top: 50px;
 }
 
 /* Base Player Side */
@@ -43,7 +43,7 @@ body {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px; /* Border thickness */
+    padding: 2px;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -102,7 +102,7 @@ body {
     -webkit-mask-image: linear-gradient(to left, transparent, black 40%);
 }
 
-/* Names and Logos */
+
 .names {
     position: relative;
     z-index: 1;
@@ -115,17 +115,24 @@ body {
 }
 
 .team-name {
-    color: #ff6b6b; /* Left default color */
+    color: #ff6b6b;
     font-weight: 500;
 }
 
+.team-name, .player-name {
+    text-shadow:
+        1px 1px 2px rgba(0, 0, 0, 0.95),
+        0px 2px 6px rgba(0, 0, 0, 0.9),
+        0px 0px 10px rgba(0, 0, 0, 0.75);
+        
+}
+
 .right-names .team-name {
-    color: #4facfe; /* Right default color */
+    color: #4facfe;
 }
 
 .player-name {
     font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 
 /* Logo Setup on the Outside with spacing */
@@ -189,7 +196,7 @@ body {
     align-items: center;
     font-size: 40px;
     font-weight: 700;
-    z-index: 10; /* Increased from 2 so the tab sits on top of the score boxes */
+    z-index: 10;
 }
 
 .series-label {
@@ -203,10 +210,9 @@ body {
     font-weight: 600;
     letter-spacing: 2px;
     
-    /* THE FIXES ARE HERE: */
-    padding: 1px 12px; /* Increased side padding to make it wider */
-    white-space: nowrap; /* Prevents text from wrapping to a second line */
-    width: max-content; /* Forces the box to perfectly fit the text */
+    padding: 1px 12px;
+    white-space: nowrap;
+    width: max-content;
 
     border-bottom-left-radius: 8px; 
     border-bottom-right-radius: 8px;
@@ -219,7 +225,7 @@ body {
 
 .set-wins {
     display: flex;
-    flex-direction: column; /* Forces them to stack vertically */
+    flex-direction: column;
     justify-content: center;
     gap: 6px; /* Spacing between diamonds */
 }
@@ -312,12 +318,12 @@ img[alt="GLEC"] {
 
 /* Left alignment */
 .left-stocks {
-    left: 80px; /* Bypasses the diamond wins to align cleanly with the black box edge */
+    left: 80px;
 }
 
 /* Right alignment */
 .right-stocks {
-    right: 80px; /* Bypasses the diamond wins on the right */
+    right: 80px;
 }
 
 /* Stack diamonds vertically for BO5 to save horizontal space */
